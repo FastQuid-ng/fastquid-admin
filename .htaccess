@@ -1,0 +1,25 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Block access to sensitive directories and dotfiles
+RewriteRule ^\.git/ - [F,L]
+RewriteRule ^vendor/ - [F,L]
+RewriteRule ^database/ - [F,L]
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+# If the requested file doesn't exist and doesn't have an extension
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Custom error pages
+ErrorDocument 404 /404.php
+
+# Security headers
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Upgrade insecure requests (only when HTTPS is used)
+<If "%{HTTPS} == 'on'">
+    Header always set Content-Security-Policy "upgrade-insecure-requests"
+</If>

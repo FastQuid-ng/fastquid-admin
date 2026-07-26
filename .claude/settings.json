@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mysql -u root -h 127.0.0.1 -e \"SHOW TABLES;\" fastquid)",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql -u root -h 127.0.0.1 -e \"SHOW TABLES;\" fastquid)",
+      "Bash(cd /Applications/XAMPP/xamppfiles/htdocs/fastquid-user && sed 's/=.*/=.../' .env)",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql -u root -h 127.0.0.1 fastquid -e \"SELECT id,name,interest_rate,status FROM loan_types; SELECT id,loan_type_id,duration_months FROM loan_type_durations;\")",
+      "Read(//Applications/XAMPP/xamppfiles/htdocs/fastquid-user/**)",
+      "Read(//Applications/XAMPP/xamppfiles/htdocs/fastquid-user/uploads/**)",
+      "Read(//Applications/XAMPP/xamppfiles/htdocs/fastquid-user/config/**)",
+      "Bash(php -v)",
+      "Read(//Applications/XAMPP/xamppfiles/bin/**)",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql -u root -e \"SHOW DATABASES;\")",
+      "Bash(php -m)",
+      "Bash(cp /Applications/XAMPP/xamppfiles/htdocs/fastquid-user/utils/security.php /Applications/XAMPP/xamppfiles/htdocs/fastquid-admin/utils/security.php)",
+      "Bash(cp /Applications/XAMPP/xamppfiles/htdocs/fastquid-user/utils/client_info.php /Applications/XAMPP/xamppfiles/htdocs/fastquid-admin/utils/client_info.php)",
+      "Bash(cp /Applications/XAMPP/xamppfiles/htdocs/fastquid-user/utils/mailer.php /Applications/XAMPP/xamppfiles/htdocs/fastquid-admin/utils/mailer.php)",
+      "Bash(cp /Applications/XAMPP/xamppfiles/htdocs/fastquid-user/utils/loan_helpers.php /Applications/XAMPP/xamppfiles/htdocs/fastquid-admin/utils/loan_helpers.php)",
+      "Bash(composer install *)",
+      "Bash(php -r ' *)",
+      "Bash(find /Applications/XAMPP/xamppfiles/bin -iname \"php*\" -maxdepth 1 2>&1)",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/php -r ' *)",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql -u root fastquid -e \"SHOW TABLES LIKE 'admins'; SHOW TABLES LIKE 'transactions'; SHOW TABLES LIKE 'payment_proofs';\")",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql -u root fastquid)",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql -u root fastquid -e \"SHOW TABLES;\")",
+      "Read(//Applications/XAMPP/xamppfiles/htdocs/fastquid-user/modals/**)",
+      "Bash(curl -s -o /dev/null -w \"index.php: %{http_code}\\\\n\" http://localhost/fastquid-admin/)",
+      "Bash(curl -s -o /dev/null -w \"dashboard \\(no session\\): %{http_code} -> \" http://localhost/fastquid-admin/dashboard.php -L -w \"%{url_effective}\\\\n\")",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql -u root fastquid -e \"SELECT id, first_name, last_name, email, status FROM users LIMIT 3;\")",
+      "Bash(curl -s -b /private/tmp/claude-501/-Applications-XAMPP-xamppfiles-htdocs-fastquid-admin/57259093-a81d-47e0-be2d-3a98a167058d/scratchpad/cookies.txt -o /dev/null -w '%{http_code}\\\\n' http://localhost/fastquid-admin/users.php)",
+      "Bash(curl -s -b /private/tmp/claude-501/-Applications-XAMPP-xamppfiles-htdocs-fastquid-admin/57259093-a81d-47e0-be2d-3a98a167058d/scratchpad/cookies.txt http://localhost/fastquid-admin/users.php)",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql -u root fastquid -e \"SELECT id, first_name, last_name, phone, date_of_birth, gender, marital_status, state, lga, residential_address FROM users WHERE id=1;\")",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql -u root fastquid -e \"SELECT id, email, status, updated_at FROM users WHERE id=1;\")",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql -u root fastquid -e \"SELECT ip_address, device_info, location, created_at FROM login_logs WHERE user_id=1 ORDER BY created_at DESC LIMIT 5;\")"
+    ],
+    "additionalDirectories": [
+      "/Applications/XAMPP/xamppfiles/htdocs/fastquid-user"
+    ]
+  }
+}
