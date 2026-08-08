@@ -66,6 +66,7 @@ foreach ($loanRows as $row) {
                                                 </div>
                                                 <span class="badge bg-<?= proofStatusBadgeClass($proof['status']) ?> bg-opacity-25 text-<?= proofStatusBadgeClass($proof['status']) ?>"><?= htmlspecialchars($proof['status']) ?></span>
                                             </div>
+                                            <div class="text-sm fw-semibold mb-1"><?= formatMoney($proof['amount']) ?></div>
                                             <div class="text-xs text-muted mb-3">Uploaded <?= formatDate($proof['uploaded_at']) ?></div>
                                             <a href="<?= htmlspecialchars(userAppFileUrl($proof['file_path'])) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary w-100 mb-3">
                                                 <i class="bi bi-file-earmark-arrow-down me-1"></i> View File
@@ -74,6 +75,7 @@ foreach ($loanRows as $row) {
                                                 <button type="button" class="btn btn-sm btn-primary w-100 btn-review-proof"
                                                     data-id="<?= (int) $proof['id'] ?>"
                                                     data-user-id="<?= (int) $proof['user_id'] ?>"
+                                                    data-loan-id="<?= (int) ($proof['loan_application_id'] ?? 0) ?>"
                                                     data-bs-toggle="modal" data-bs-target="#reviewProofModal">
                                                     Review
                                                 </button>

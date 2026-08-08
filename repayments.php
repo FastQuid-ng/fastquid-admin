@@ -47,6 +47,7 @@ $repayments = $pdo->query("
                                         <th>Installment</th>
                                         <th>Due Date</th>
                                         <th>Amount</th>
+                                        <th>Paid</th>
                                         <th>Status</th>
                                         <th></th>
                                     </tr>
@@ -59,6 +60,7 @@ $repayments = $pdo->query("
                                             <td><?= (int) $rp['installment_number'] ?></td>
                                             <td><?= date('M j, Y', strtotime($rp['due_date'])) ?></td>
                                             <td><?= formatMoney($rp['amount']) ?></td>
+                                            <td><?= (float) $rp['amount_paid'] > 0 ? formatMoney($rp['amount_paid']) : '—' ?></td>
                                             <td>
                                                 <span class="badge bg-<?= repaymentStatusBadgeClass($rp['status']) ?> bg-opacity-25 text-<?= repaymentStatusBadgeClass($rp['status']) ?> text-capitalize">
                                                     <?= htmlspecialchars($rp['status']) ?>

@@ -167,7 +167,7 @@ $applicantName = trim($loan['first_name'] . ' ' . $loan['last_name']);
                                             <div class="table-responsive">
                                                 <table class="table table-sm card-table">
                                                     <thead>
-                                                        <tr><th>#</th><th>Due Date</th><th>Amount</th><th>Status</th><th>Paid At</th><th></th></tr>
+                                                        <tr><th>#</th><th>Due Date</th><th>Amount</th><th>Paid</th><th>Status</th><th>Paid At</th><th></th></tr>
                                                     </thead>
                                                     <tbody>
                                                         <?php foreach ($repayments as $rp): ?>
@@ -175,6 +175,7 @@ $applicantName = trim($loan['first_name'] . ' ' . $loan['last_name']);
                                                                 <td><?= (int) $rp['installment_number'] ?></td>
                                                                 <td><?= date('M j, Y', strtotime($rp['due_date'])) ?></td>
                                                                 <td><?= formatMoney($rp['amount']) ?></td>
+                                                                <td><?= (float) $rp['amount_paid'] > 0 ? formatMoney($rp['amount_paid']) : '—' ?></td>
                                                                 <td><span class="badge bg-<?= repaymentStatusBadgeClass($rp['status']) ?> bg-opacity-25 text-<?= repaymentStatusBadgeClass($rp['status']) ?> text-capitalize"><?= htmlspecialchars($rp['status']) ?></span></td>
                                                                 <td><?= $rp['paid_at'] ? formatDate($rp['paid_at']) : '—' ?></td>
                                                                 <td class="text-end">

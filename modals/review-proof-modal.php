@@ -52,6 +52,9 @@
                     opt.textContent = `Loan #${loan.id} · ₦${Number(amount).toLocaleString()} · ${loan.status}`;
                     loanSelect.appendChild(opt);
                 });
+                if (btn.dataset.loanId && btn.dataset.loanId !== '0') {
+                    loanSelect.value = btn.dataset.loanId;
+                }
             });
         });
 

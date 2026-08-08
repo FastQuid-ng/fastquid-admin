@@ -10,7 +10,7 @@ $activeLoans = (int) $pdo->query("SELECT COUNT(*) FROM loan_applications WHERE s
 $pendingApplications = (int) $pdo->query("SELECT COUNT(*) FROM loan_applications WHERE status IN ('pending', 'reviewing')")->fetchColumn();
 $openTickets = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE status IN ('open', 'in_progress')")->fetchColumn();
 $pendingProofs = (int) $pdo->query("SELECT COUNT(*) FROM payment_proofs WHERE status = 'Pending'")->fetchColumn();
-$outstandingBalance = (float) $pdo->query("SELECT COALESCE(SUM(amount), 0) FROM loan_repayments WHERE status IN ('pending', 'overdue')")->fetchColumn();
+$outstandingBalance = (float) $pdo->query("SELECT COALESCE(SUM(amount - amount_paid), 0) FROM loan_repayments WHERE status != 'paid'")->fetchColumn();
 
 $recentLoansStmt = $pdo->query("
     SELECT la.id, la.status, la.loan_amount_requested, la.offer_amount, la.selected_amount, la.created_at,
