@@ -1,6 +1,5 @@
 .env
 .DS_Store
-/vendor/
 /uploads/*
 !/uploads/.htaccess
 /logs/
