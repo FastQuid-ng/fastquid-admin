@@ -3,3 +3,4 @@
 /vendor/
 /uploads/*
 !/uploads/.htaccess
+/logs/

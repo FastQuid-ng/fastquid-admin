@@ -1,4 +1,36 @@
 <?php
+// Guarantee a JSON response even if a fatal PHP error (missing file, parse
+// error, etc.) happens below — those aren't catchable by try/catch(Exception)
+// and would otherwise produce an empty 500 body that breaks response.json().
+ob_start();
+register_shutdown_function(function () {
+    $error = error_get_last();
+    $fatalTypes = [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR];
+    if (!$error || !in_array($error['type'], $fatalTypes, true)) {
+        return;
+    }
+
+    $message = "Admin Login Fatal: {$error['message']} in {$error['file']}:{$error['line']}";
+    error_log($message);
+
+    $logDir = __DIR__ . '/../logs';
+    if (!is_dir($logDir)) {
+        @mkdir($logDir, 0755, true);
+    }
+    if (is_dir($logDir) && is_writable($logDir)) {
+        error_log('[' . date('Y-m-d H:i:s') . '] ' . $message . PHP_EOL, 3, $logDir . '/admin-login-fatal.log');
+    }
+
+    if (ob_get_length() !== false) {
+        ob_end_clean();
+    }
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: application/json');
+    }
+    echo json_encode(["success" => false, "message" => "Server error. Please try again later."]);
+});
+
 require_once __DIR__ . '/../utils/security.php';
 secure_session_start();
 header('Content-Type: application/json');
@@ -66,7 +98,7 @@ try {
     ]);
     exit;
 
-} catch (Exception $e) {
+} catch (Throwable $e) {
     error_log("Admin Login Error: " . $e->getMessage());
     http_response_code(500);
     echo json_encode(["success" => false, "message" => "Server error. Please try again later."]);

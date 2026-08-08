@@ -5,6 +5,7 @@ RewriteEngine On
 RewriteRule ^\.git/ - [F,L]
 RewriteRule ^vendor/ - [F,L]
 RewriteRule ^database/ - [F,L]
+RewriteRule ^logs/ - [F,L]
 RewriteRule (^|/)\.(?!well-known) - [F,L]
 
 # If the requested file doesn't exist and doesn't have an extension
