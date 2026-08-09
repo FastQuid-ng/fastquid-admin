@@ -23,7 +23,7 @@
     // changes / approvals / suspensions. Call window.confirmAction({...}) from
     // a page-specific click handler; on a successful response the page reloads
     // by default, or a custom onSuccess(data) callback can be supplied.
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
         const modalEl = document.getElementById('confirmActionModal');
         const modal = new bootstrap.Modal(modalEl);
         const titleEl = document.getElementById('confirmActionTitle');
@@ -98,5 +98,5 @@
                 btn.textContent = originalLabel;
             }
         });
-    })();
+    });
 </script>

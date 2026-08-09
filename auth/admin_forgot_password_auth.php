@@ -68,7 +68,7 @@ try {
     $env = (strpos($_SERVER['HTTP_HOST'], 'localhost') !== false) ? 'development' : 'production';
     $resetLink = $env === 'development'
         ? "http://localhost/fastquid-admin/reset-password?token=$token"
-        : "https://admin.fastquid.ng/reset-password?token=$token";
+        : "https://backoffice.fastquid.ng/reset-password?token=$token";
 
     // Prepare email
     $name = htmlspecialchars($admin['name'] ?? '', ENT_QUOTES);

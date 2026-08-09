@@ -4,6 +4,7 @@ function loanStatusBadgeClass(string $status): string {
     switch (strtolower($status)) {
         case 'approved':
         case 'disbursed':
+        case 'repaid':
             return 'success';
         case 'pending':
         case 'reviewing':
@@ -11,7 +12,6 @@ function loanStatusBadgeClass(string $status): string {
         case 'declined':
         case 'defaulted':
             return 'danger';
-        case 'repaid':
         default:
             return 'secondary';
     }

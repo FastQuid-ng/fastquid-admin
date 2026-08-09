@@ -60,6 +60,14 @@ CREATE TABLE IF NOT EXISTS transactions (
   end_date date DEFAULT NULL,
   status enum('pending','successful','failed') DEFAULT 'pending',
   remarks varchar(255) DEFAULT NULL,
+  -- Populated once Paystack confirms the payment (webhook, borrower redirect,
+  -- or an admin's manual "Verify with Paystack") — null for bank-transfer /
+  -- manually-marked-paid transactions, which never go through Paystack.
+  gateway_channel varchar(50) DEFAULT NULL,
+  gateway_response varchar(255) DEFAULT NULL,
+  gateway_currency varchar(10) DEFAULT NULL,
+  gateway_paid_at datetime DEFAULT NULL,
+  gateway_data json DEFAULT NULL,
   created_at timestamp NOT NULL DEFAULT current_timestamp(),
   updated_at timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (id),

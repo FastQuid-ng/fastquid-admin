@@ -49,7 +49,7 @@
                     const amount = loan.selected_amount || loan.offer_amount || loan.loan_amount_requested;
                     const opt = document.createElement('option');
                     opt.value = loan.id;
-                    opt.textContent = `Loan #${loan.id} · ₦${Number(amount).toLocaleString()} · ${loan.status}`;
+                    opt.textContent = `Loan #${loan.reference || loan.id} · ₦${Number(amount).toLocaleString()} · ${loan.status}`;
                     loanSelect.appendChild(opt);
                 });
                 if (btn.dataset.loanId && btn.dataset.loanId !== '0') {

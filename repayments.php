@@ -5,7 +5,7 @@ require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/utils/admin_helpers.php';
 
 $repayments = $pdo->query("
-    SELECT lr.*, la.id AS loan_id, u.first_name, u.last_name
+    SELECT lr.*, la.id AS loan_id, la.reference AS loan_reference, u.first_name, u.last_name
     FROM loan_repayments lr
     INNER JOIN loan_applications la ON la.id = lr.loan_application_id
     INNER JOIN users u ON u.id = la.user_id
@@ -56,7 +56,7 @@ $repayments = $pdo->query("
                                     <?php foreach ($repayments as $rp): ?>
                                         <tr>
                                             <td class="fw-semibold"><?= htmlspecialchars($rp['first_name'] . ' ' . $rp['last_name']) ?></td>
-                                            <td><a href="./loan-detail?id=<?= (int) $rp['loan_id'] ?>">#<?= (int) $rp['loan_id'] ?></a></td>
+                                            <td><a href="./loan-detail?id=<?= (int) $rp['loan_id'] ?>">#<?= htmlspecialchars($rp['loan_reference'] ?? $rp['loan_id']) ?></a></td>
                                             <td><?= (int) $rp['installment_number'] ?></td>
                                             <td><?= date('M j, Y', strtotime($rp['due_date'])) ?></td>
                                             <td><?= formatMoney($rp['amount']) ?></td>
@@ -86,6 +86,7 @@ $repayments = $pdo->query("
 
     <script src="./assets/js/main.js"></script>
     <script src="./assets/js/switcher.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script src="https://cdn.datatables.net/v/bs5/dt-2.3.8/r-3.0.8/datatables.min.js"></script>
     <script>

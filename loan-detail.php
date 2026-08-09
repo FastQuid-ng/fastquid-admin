@@ -57,7 +57,7 @@ $applicantName = trim($loan['first_name'] . ' ' . $loan['last_name']);
                     <header class="border-bottom mb-8">
                         <div class="row align-items-center">
                             <div class="col">
-                                <h1 class="ls-tight mb-1">Loan #<?= (int) $loan['id'] ?> &middot; <a href="./user-detail?id=<?= (int) $loan['user_id'] ?>"><?= htmlspecialchars($applicantName) ?></a></h1>
+                                <h1 class="ls-tight mb-1">Loan #<?= htmlspecialchars($loan['reference'] ?? $loan['id']) ?> &middot; <a href="./user-detail?id=<?= (int) $loan['user_id'] ?>"><?= htmlspecialchars($applicantName) ?></a></h1>
                                 <p class="text-muted mb-4">
                                     <?= htmlspecialchars($loan['loan_type_name'] ?? 'Loan') ?>
                                     <span class="badge bg-<?= loanStatusBadgeClass($loan['status']) ?> bg-opacity-25 text-<?= loanStatusBadgeClass($loan['status']) ?> text-capitalize ms-2"><?= htmlspecialchars($loan['status']) ?></span>
@@ -180,9 +180,13 @@ $applicantName = trim($loan['first_name'] . ' ' . $loan['last_name']);
                                                                 <td><?= $rp['paid_at'] ? formatDate($rp['paid_at']) : '—' ?></td>
                                                                 <td class="text-end">
                                                                     <?php if ($rp['status'] !== 'paid'): ?>
-                                                                        <button type="button" class="btn btn-sm btn-outline-success btn-mark-repayment" data-id="<?= (int) $rp['id'] ?>" data-status="paid">Mark Paid</button>
+                                                                        <button type="button" class="btn btn-sm btn-icon btn-outline-success btn-mark-repayment me-1" data-id="<?= (int) $rp['id'] ?>" data-status="paid" title="Mark Paid" data-bs-toggle="tooltip">
+                                                                            <i class="bi bi-check-lg"></i>
+                                                                        </button>
                                                                         <?php if ($rp['status'] !== 'overdue'): ?>
-                                                                            <button type="button" class="btn btn-sm btn-outline-danger btn-mark-repayment" data-id="<?= (int) $rp['id'] ?>" data-status="overdue">Mark Overdue</button>
+                                                                            <button type="button" class="btn btn-sm btn-icon btn-outline-danger btn-mark-repayment" data-id="<?= (int) $rp['id'] ?>" data-status="overdue" title="Mark Overdue" data-bs-toggle="tooltip">
+                                                                                <i class="bi bi-exclamation-triangle"></i>
+                                                                            </button>
                                                                         <?php endif; ?>
                                                                     <?php endif; ?>
                                                                 </td>
@@ -201,7 +205,7 @@ $applicantName = trim($loan['first_name'] . ' ' . $loan['last_name']);
                                         <h5 class="mb-4">Transactions</h5>
                                         <div class="table-responsive">
                                             <table class="table table-sm card-table">
-                                                <thead><tr><th>Reference</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+                                                <thead><tr><th>Reference</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead>
                                                 <tbody>
                                                     <?php foreach ($transactions as $txn): ?>
                                                         <tr>
@@ -210,6 +214,11 @@ $applicantName = trim($loan['first_name'] . ' ' . $loan['last_name']);
                                                             <td><?= formatMoney($txn['amount']) ?></td>
                                                             <td class="text-capitalize"><?= htmlspecialchars($txn['status']) ?></td>
                                                             <td><?= formatDate($txn['created_at']) ?></td>
+                                                            <td class="text-end">
+                                                                <?php if ($txn['status'] === 'pending'): ?>
+                                                                    <button type="button" class="btn btn-sm btn-outline-success btn-verify-transaction" data-id="<?= (int) $txn['id'] ?>">Verify with Paystack</button>
+                                                                <?php endif; ?>
+                                                            </td>
                                                         </tr>
                                                     <?php endforeach; ?>
                                                 </tbody>
@@ -390,6 +399,38 @@ $applicantName = trim($loan['first_name'] . ' ' . $loan['last_name']);
                     }
                 });
             }
+
+            document.querySelectorAll('.btn-verify-transaction').forEach(function (btn) {
+                btn.addEventListener('click', async function () {
+                    const transactionId = btn.dataset.id;
+                    btn.disabled = true;
+                    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Verifying...`;
+
+                    try {
+                        const res = await fetch('./auth/verify_transaction_auth.php', {
+                            method: 'POST',
+                            body: new URLSearchParams({
+                                transaction_id: transactionId,
+                                csrf_token: document.querySelector('meta[name="csrf-token"]').content,
+                            }),
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            window._adminNotyf.success(data.message || 'Transaction verified.');
+                            setTimeout(() => window.location.reload(), 900);
+                        } else {
+                            window._adminNotyf.error(data.message || 'Unable to verify transaction.');
+                            btn.disabled = false;
+                            btn.textContent = 'Verify with Paystack';
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        window._adminNotyf.error('Something went wrong.');
+                        btn.disabled = false;
+                        btn.textContent = 'Verify with Paystack';
+                    }
+                });
+            });
 
             document.querySelectorAll('.btn-mark-repayment').forEach(function (btn) {
                 btn.addEventListener('click', function () {

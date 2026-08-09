@@ -5,16 +5,17 @@ require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/utils/admin_helpers.php';
 
 $proofs = $pdo->query("
-    SELECT pp.*, u.first_name, u.last_name, u.email
+    SELECT pp.*, u.first_name, u.last_name, u.email, la.reference AS loan_reference
     FROM payment_proofs pp
     INNER JOIN users u ON u.id = pp.user_id
+    LEFT JOIN loan_applications la ON la.id = pp.loan_application_id
     ORDER BY (pp.status = 'Pending') DESC, pp.uploaded_at DESC
 ")->fetchAll(PDO::FETCH_ASSOC);
 
 // Loan applications per user, for the reviewer to link a proof to a specific loan.
 $loansByUser = [];
 $loanRows = $pdo->query("
-    SELECT la.id, la.user_id, la.status, la.selected_amount, la.offer_amount, la.loan_amount_requested
+    SELECT la.id, la.reference, la.user_id, la.status, la.selected_amount, la.offer_amount, la.loan_amount_requested
     FROM loan_applications la
     ORDER BY la.created_at DESC
 ")->fetchAll(PDO::FETCH_ASSOC);
@@ -83,7 +84,7 @@ foreach ($loanRows as $row) {
                                                 <div class="text-xs text-muted">
                                                     Reviewed <?= formatDate($proof['reviewed_at']) ?>
                                                     <?php if ($proof['loan_application_id']): ?>
-                                                        &middot; <a href="./loan-detail?id=<?= (int) $proof['loan_application_id'] ?>">Loan #<?= (int) $proof['loan_application_id'] ?></a>
+                                                        &middot; <a href="./loan-detail?id=<?= (int) $proof['loan_application_id'] ?>">Loan #<?= htmlspecialchars($proof['loan_reference'] ?? $proof['loan_application_id']) ?></a>
                                                     <?php endif; ?>
                                                 </div>
                                             <?php endif; ?>

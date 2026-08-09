@@ -213,7 +213,7 @@ $categoryIcons = [
             const SAMPLE_VALUES = {
                 name: 'Jane Doe', first_name: 'Jane',
                 otp: '482913',
-                reset_link: 'https://my.fastquid.ng/reset-password?token=sample',
+                reset_link: 'https://app.fastquid.ng/reset-password?token=sample',
                 year: new Date().getFullYear(),
                 time: 'Monday, 1st January 2026 at 10:00 AM',
                 ip: '197.210.54.12', location: 'Lagos, Nigeria', device: 'Chrome on macOS',

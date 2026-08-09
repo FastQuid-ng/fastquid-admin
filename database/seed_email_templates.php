@@ -24,7 +24,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://admin.fastquid.ng'>
+                                    <a href='https://backoffice.fastquid.ng'>
                                         <img src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -70,7 +70,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://admin.fastquid.ng'>
+                                    <a href='https://backoffice.fastquid.ng'>
                                         <img class='email-logo' src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -83,7 +83,7 @@ $templates[] = [
                             </tr>
                             <tr>
                                 <td style='text-align:center;padding:20px 30px 40px 30px;'>
-                                    <a href='https://admin.fastquid.ng' style='display:inline-block;background:#0e0e0e;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;font-size:14px;'>Login Now</a>
+                                    <a href='https://backoffice.fastquid.ng' style='display:inline-block;background:#0e0e0e;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;font-size:14px;'>Login Now</a>
                                     <p style='font-size:12px;color:#aaa;margin-top:15px;'>If you didn't perform this action, please contact support immediately.</p>
                                 </td>
                             </tr>
@@ -121,7 +121,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -159,7 +159,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -186,7 +186,7 @@ $templates[] = [
                                         <tbody>{{repayment_table}}</tbody>
                                     </table>
                                     <div style='text-align:center;'>
-                                        <a href='https://my.fastquid.ng/loan' style='background:#0E0E0E;color:#fff;text-decoration:none;padding:12px 25px;border-radius:6px;font-size:14px;display:inline-block;'>View Loan Details</a>
+                                        <a href='https://app.fastquid.ng/loan' style='background:#0E0E0E;color:#fff;text-decoration:none;padding:12px 25px;border-radius:6px;font-size:14px;display:inline-block;'>View Loan Details</a>
                                     </div>
                                     <p style='font-size:12px;color:#aaa;margin-top:25px;'>Please ensure repayments are made on or before each due date to stay in good standing.</p>
                                 </td>
@@ -215,7 +215,7 @@ $loanStatusWrapper = function (string $heading, string $message): string {
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -231,7 +231,7 @@ $loanStatusWrapper = function (string $heading, string $message): string {
                                         <tr><td style='padding:4px 0;color:#666;'>Status</td><td style='padding:4px 0;text-align:right;font-weight:bold;text-transform:capitalize;'>{{status}}</td></tr>{{bank_details_block}}
                                     </table>
                                     <div style='text-align:center;margin-top:20px;'>
-                                        <a href='https://my.fastquid.ng/loan' style='background:#0E0E0E;color:#fff;text-decoration:none;padding:12px 25px;border-radius:6px;font-size:14px;display:inline-block;'>View Loan Details</a>
+                                        <a href='https://app.fastquid.ng/loan' style='background:#0E0E0E;color:#fff;text-decoration:none;padding:12px 25px;border-radius:6px;font-size:14px;display:inline-block;'>View Loan Details</a>
                                     </div>
                                 </td>
                             </tr>
@@ -323,7 +323,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img class='email-logo' src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -383,7 +383,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -440,7 +440,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img class='email-logo' src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -459,7 +459,7 @@ $templates[] = [
                             </tr>
                             <tr>
                                 <td style='text-align:center;padding:20px 30px 40px 30px;'>
-                                    <a href='https://my.fastquid.ng/login' style='display:inline-block;background:#0e0e0e;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;font-size:14px;'>Complete KYC</a>
+                                    <a href='https://app.fastquid.ng/login' style='display:inline-block;background:#0e0e0e;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;font-size:14px;'>Complete KYC</a>
                                     <p style='font-size:13px;color:#888;margin-top:15px;'>If you didn't verify this account, please contact our support immediately.</p>
                                     <p style='font-size:12px;color:#aaa;'>Need help? Reach out to our support team anytime. support@fastquid.ng</p>
                                 </td>
@@ -498,7 +498,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -544,7 +544,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img class='email-logo' src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -558,7 +558,7 @@ $templates[] = [
                             </tr>
                             <tr>
                                 <td style='text-align:center;padding:20px 30px 40px 30px;'>
-                                    <a href='https://my.fastquid.ng' style='display:inline-block;background:#0e0e0e;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;font-size:14px;'>Login Now</a>
+                                    <a href='https://app.fastquid.ng' style='display:inline-block;background:#0e0e0e;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;font-size:14px;'>Login Now</a>
                                     <p style='font-size:12px;color:#aaa;margin-top:15px;'>If you didn't perform this action, please contact support immediately at support@fastquid.ng.</p>
                                 </td>
                             </tr>
@@ -596,7 +596,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -656,7 +656,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -715,7 +715,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img class='email-logo' src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -729,7 +729,7 @@ $templates[] = [
                             </tr>
                             <tr>
                                 <td style='text-align:center;padding:20px 30px 40px 30px;'>
-                                    <a href='https://my.fastquid.ng/dashboard' style='display:inline-block;background:#0e0e0e;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;font-size:14px;'>Go to Dashboard</a>
+                                    <a href='https://app.fastquid.ng/dashboard' style='display:inline-block;background:#0e0e0e;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;font-size:14px;'>Go to Dashboard</a>
                                     <p style='font-size:12px;color:#aaa;margin-top:15px;'>If you didn't perform this action, please contact support immediately.</p>
                                 </td>
                             </tr>
@@ -767,7 +767,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
@@ -840,7 +840,7 @@ $templates[] = [
                         <tbody>
                             <tr>
                                 <td style='text-align:center;padding-top:30px;'>
-                                    <a href='https://my.fastquid.ng'>
+                                    <a href='https://app.fastquid.ng'>
                                         <img src='https://res.cloudinary.com/dzow7ui7e/image/upload/v1760400813/fastquidLogo_1_guuxoe.png' alt='FastQuid' width='200'>
                                     </a>
                                 </td>
