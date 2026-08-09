@@ -32,6 +32,46 @@ $recentTicketsStmt = $pdo->query("
 ");
 $recentTickets = $recentTicketsStmt->fetchAll(PDO::FETCH_ASSOC);
 
+$trafficDays = 14;
+$dailyVisitsStmt = $pdo->prepare("
+    SELECT DATE(created_at) AS day, COUNT(*) AS total
+    FROM site_visits
+    WHERE created_at >= CURDATE() - INTERVAL ? DAY
+    GROUP BY DATE(created_at)
+");
+$dailyVisitsStmt->execute([$trafficDays - 1]);
+$dailyVisitsByDay = array_column($dailyVisitsStmt->fetchAll(PDO::FETCH_ASSOC), 'total', 'day');
+
+$trafficLabels = [];
+$trafficSeries = [];
+for ($i = $trafficDays - 1; $i >= 0; $i--) {
+    $day = date('Y-m-d', strtotime("-{$i} days"));
+    $trafficLabels[] = date('M j', strtotime($day));
+    $trafficSeries[] = (int) ($dailyVisitsByDay[$day] ?? 0);
+}
+
+// Traffic-source medium (set by fastquid-user/utils/traffic.php) rolled up into
+// the four channels shown on the dashboard donut.
+$mediumToChannel = [
+    'none'     => 'Direct',
+    'internal' => 'Direct',
+    'organic'  => 'Organic',
+    'social'   => 'Social',
+    'referral' => 'Referral',
+    'campaign' => 'Referral',
+];
+$trafficChannelCounts = ['Direct' => 0, 'Social' => 0, 'Organic' => 0, 'Referral' => 0];
+$channelStmt = $pdo->query("
+    SELECT medium, COUNT(*) AS total
+    FROM site_visits
+    WHERE created_at >= CURDATE() - INTERVAL 30 DAY
+    GROUP BY medium
+");
+foreach ($channelStmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+    $channel = $mediumToChannel[$row['medium']] ?? 'Referral';
+    $trafficChannelCounts[$channel] += (int) $row['total'];
+}
+
 $stats = [
     ['label' => 'Total Users', 'value' => number_format($totalUsers), 'icon' => 'bi-people-fill', 'color' => 'primary', 'href' => 'users'],
     ['label' => 'Active Loans', 'value' => number_format($activeLoans), 'icon' => 'bi-currency-exchange', 'color' => 'success', 'href' => 'loans'],
@@ -74,8 +114,43 @@ $stats = [
                         <?php endforeach; ?>
                     </div>
 
+                    <div class="row g-3 g-xl-6 mb-6 mb-xl-10">
+                        <div class="col-xxl-8">
+                            <div class="card h-100">
+                                <div class="card-body pb-5">
+                                    <div class="mb-2 d-flex align-items-center">
+                                        <h5>Site Traffic</h5>
+                                        <div class="ms-auto text-end text-sm text-muted">Last <?= $trafficDays ?> days</div>
+                                    </div>
+                                    <hr />
+                                    <div style="height: 260px;"><canvas id="chart-site-traffic"></canvas></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xxl-4">
+                            <div class="card h-100">
+                                <div class="card-body pb-5">
+                                    <div class="mb-2 d-flex align-items-center">
+                                        <h5>Traffic Channels</h5>
+                                        <div class="ms-auto text-end text-sm text-muted">Last 30 days</div>
+                                    </div>
+                                    <hr />
+                                    <?php if (array_sum($trafficChannelCounts) === 0): ?>
+                                    <div class="text-center py-6">
+                                        <img src="./assets/img/no-info.png" width="120" alt="">
+                                        <p class="text-sm text-muted mb-0 mt-2">No traffic data yet.</p>
+                                    </div>
+                                    <?php else: ?>
+                                    <div style="height: 260px;"><canvas id="chart-traffic-channels"></canvas></div>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="row g-3 g-xl-6">
-                        <div class="col-xxl-6">
+                        <div class="col-lg-6">
                             <div class="card">
                                 <div class="card-body pb-5">
                                     <div class="mb-2 d-flex align-items-center">
@@ -113,7 +188,7 @@ $stats = [
                             </div>
                         </div>
 
-                        <div class="col-xxl-6">
+                        <div class="col-lg-6">
                             <div class="card">
                                 <div class="card-body pb-5">
                                     <div class="mb-2 d-flex align-items-center">
@@ -157,6 +232,124 @@ $stats = [
 
     <script src="./assets/js/main.js"></script>
     <script src="./assets/js/switcher.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script>
+        (function () {
+            <?php $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT; ?>
+            const trafficLabels = <?= json_encode($trafficLabels, $jsonFlags) ?>;
+            const trafficSeries = <?= json_encode($trafficSeries, $jsonFlags) ?>;
+            const channelLabels = <?= json_encode(array_keys($trafficChannelCounts), $jsonFlags) ?>;
+            const channelSeries = <?= json_encode(array_values($trafficChannelCounts), $jsonFlags) ?>;
+
+            // Fixed hue-per-channel, snapped separately for the light/dark surface
+            // (see the dataviz palette check — same hues, different lightness steps).
+            const palettes = {
+                light: { direct: '#ef2c5a', organic: '#00CC88', social: '#0088AA', referral: '#FF8C00', text: '#475569', muted: '#94a3b8', grid: '#e2e8f0', surface: '#ffffff' },
+                dark: { direct: '#ef2c5a', organic: '#00A868', social: '#0088AA', referral: '#D9750A', text: '#cbd5e1', muted: '#64748b', grid: '#1e293b', surface: '#0f172a' },
+            };
+            const channelColorKeys = { Direct: 'direct', Organic: 'organic', Social: 'social', Referral: 'referral' };
+
+            function currentMode() {
+                return document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
+            }
+
+            let trafficChart = null;
+            let channelChart = null;
+
+            function renderCharts() {
+                const mode = currentMode();
+                const p = palettes[mode];
+
+                const trafficCanvas = document.querySelector('#chart-site-traffic');
+                if (trafficCanvas) {
+                    if (trafficChart) trafficChart.destroy();
+                    const maxVisits = Math.max(0, ...trafficSeries);
+                    trafficChart = new Chart(trafficCanvas, {
+                        type: 'bar',
+                        data: {
+                            labels: trafficLabels,
+                            datasets: [{
+                                label: 'Visits',
+                                data: trafficSeries,
+                                backgroundColor: p.direct,
+                                borderRadius: 20,
+                                categoryPercentage: 0.6,
+                                barPercentage: 0.35,
+                            }],
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            layout: { padding: { top: 20 } },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: { mode: 'index', intersect: false },
+                            },
+                            scales: {
+                                x: {
+                                    grid: { display: false },
+                                    border: { display: false },
+                                    ticks: { color: p.muted },
+                                },
+                                y: {
+                                    beginAtZero: true,
+                                    suggestedMax: maxVisits <= 0 ? 1 : Math.ceil(maxVisits * 1.25),
+                                    grid: { color: p.grid, drawTicks: false, borderDash: [4, 4] },
+                                    border: { display: false, dash: [4, 4] },
+                                    ticks: { color: p.muted, precision: 0 },
+                                },
+                            },
+                        },
+                    });
+                }
+
+                const channelCanvas = document.querySelector('#chart-traffic-channels');
+                if (channelCanvas) {
+                    if (channelChart) channelChart.destroy();
+                    const total = channelSeries.reduce((a, b) => a + b, 0);
+                    channelChart = new Chart(channelCanvas, {
+                        type: 'doughnut',
+                        data: {
+                            labels: channelLabels,
+                            datasets: [{
+                                data: channelSeries,
+                                backgroundColor: channelLabels.map((label) => p[channelColorKeys[label]] || p.direct),
+                                borderColor: p.surface,
+                                borderWidth: 2,
+                            }],
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                    align: 'start',
+                                    labels: { color: p.text, usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 16 },
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: (ctx) => `${ctx.label}: ${ctx.parsed} (${total ? Math.round(ctx.parsed / total * 100) : 0}%)`,
+                                    },
+                                },
+                            },
+                        },
+                    });
+                }
+            }
+
+            renderCharts();
+
+            // Re-theme after switcher.js (loaded above) applies the new
+            // data-bs-theme attribute for the click/system-preference event.
+            document.querySelectorAll('[data-bs-theme-value]').forEach(function (btn) {
+                btn.addEventListener('click', function () { setTimeout(renderCharts, 0); });
+            });
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+                setTimeout(renderCharts, 0);
+            });
+        })();
+    </script>
 </body>
 
 </html>
